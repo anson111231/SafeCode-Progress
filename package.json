@@ -1,0 +1,20 @@
+{
+  "name": "safecode-progress",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anson111231/SafeCode-Progress.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anson111231/SafeCode-Progress/issues"
+  },
+  "type": "module",
+  "description": "Local task progress for SafeCode in Claude Code",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:plugin": "claude plugin test plugins/safecode-progress",
+    "validate": "claude plugin validate --strict . && claude plugin validate --strict plugins/safecode-progress"
+  }
+}

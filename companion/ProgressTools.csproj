@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>SafeCode-Progress</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <Version>0.2.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/anson111231/SafeCode-Progress</RepositoryUrl>
+    <DebugType>none</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../.claude-plugin/marketplace.json" LogicalName="catalog/.claude-plugin/marketplace.json" />
+    <EmbeddedResource Include="../plugins/safecode-progress/.claude-plugin/plugin.json;../plugins/safecode-progress/.claude-plugin/icon.png" LogicalName="catalog/plugins/safecode-progress/.claude-plugin/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../plugins/safecode-progress/hooks/*.js;../plugins/safecode-progress/hooks/hooks.json" LogicalName="catalog/plugins/safecode-progress/hooks/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../plugins/safecode-progress/tests/desktop.test.ts" LogicalName="catalog/plugins/safecode-progress/tests/desktop.test.ts" />
+    <EmbeddedResource Include="../plugins/safecode-progress/README.md" LogicalName="catalog/plugins/safecode-progress/README.md" />
+    <EmbeddedResource Include="../plugins/safecode-progress/LICENSE" LogicalName="catalog/plugins/safecode-progress/LICENSE" />
+    <InternalsVisibleTo Include="ManagerTests"/>
+  </ItemGroup>
+</Project>

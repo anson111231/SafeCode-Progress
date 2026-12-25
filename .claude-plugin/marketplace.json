@@ -1,0 +1,12 @@
+{
+  "name": "safecode-extensions",
+  "owner": { "name": "anson111231" },
+  "metadata": { "description": "SafeCode Progress 本地任务进度插件" },
+  "plugins": [
+    {
+      "name": "safecode-progress",
+      "source": "./plugins/safecode-progress",
+      "description": "在 Claude Code 窗口里查看 SafeCode 的执行进度和耗时"
+    }
+  ]
+}

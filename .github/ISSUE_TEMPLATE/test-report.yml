@@ -1,0 +1,73 @@
+name: 测试反馈
+description: 报告隔离测试、安装或进度显示的结果，成功和失败都欢迎。
+title: "[试用] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮忙测试！这里是**公开页面**。请不要提交原始日志、配置、聊天内容、完整截图、账号、路径、地址、密钥或客户资料。
+
+        Windows x64 仍为测试版。选 7 后看到「全部隔离测试通过」才算通过。系统阻止运行或隔离测试失败时请停止，无需安装。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - Windows x64 测试版
+        - macOS Apple 芯片
+        - 其他平台或纯插件
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: 版本信息
+      description: 填写系统和插件版本。如果方便，也请写上 Claude Desktop 及 Code 版本。无需发 /status 截图。
+      placeholder: "例如 Windows 11，插件 0.2.0，Claude Code 2.1.358"
+    validations:
+      required: true
+  - type: dropdown
+    id: isolated
+    attributes:
+      label: 第 7 项隔离测试
+      options:
+        - 全部隔离测试通过
+        - 未通过
+        - 程序被拦截或无法打开
+        - 未测试或直接安装了纯插件
+    validations:
+      required: true
+  - type: dropdown
+    id: shell
+    attributes:
+      label: Windows 引擎检查提示
+      options:
+        - PowerShell 7
+        - Windows PowerShell
+        - 未显示或不适用
+  - type: dropdown
+    id: progress
+    attributes:
+      label: 本地 Code 中的进度显示
+      options:
+        - 进度、计时和详情都正常
+        - 显示不完整或出现异常
+        - 已添加，仅看到正文里的 SafeCode 提示
+        - 已知当前会话限制个人插件运行
+        - 完全没有显示
+        - 未测试
+  - type: textarea
+    id: result
+    attributes:
+      label: 观察到的结果
+      description: 可填写 W01 到 W04 错误码、最后一步、安装来源和复现步骤。通过时也可以只写「通过」。
+      placeholder: "例如，第 7 项显示 W01，尚未安装。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 提交前检查
+      options:
+        - label: 已移除敏感信息，确认可以公开以上内容。
+          required: true

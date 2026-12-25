@@ -1,0 +1,80 @@
+name: Verify Windows package
+
+# Manual only. Tests run in a clean runner profile with synthetic fixtures.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+      DISABLE_AUTOUPDATER: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.405'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check progress, UI actions and privacy
+        run: npm test
+      - name: Check engine selection, process handling and embedded plugin files
+        run: dotnet run --project test-manager -c Release
+      - name: Build self-contained manager and verify the archive
+        run: python scripts/release.py win-x64
+      - name: Obtain the pinned Claude Code test engine
+        run: |
+          $folder = Join-Path $HOME '.local\bin'
+          New-Item -ItemType Directory -Force -Path $folder | Out-Null
+          $engine = Join-Path $folder 'claude.exe'
+          $url = 'https://downloads.claude.ai/claude-code-releases/2.1.358/win32-x64/claude.exe'
+          curl.exe --fail --silent --show-error --location --max-time 240 --retry 3 --output $engine $url
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to fetch the official test binary' }
+          if ((Get-FileHash $engine -Algorithm SHA256).Hash -ne '3aa9da6362ba934b2fd096415918aab8281aa8c9d0fd03341477de9fbfaf5454') {
+            throw 'Claude Code binary checksum mismatch'
+          }
+          $sig = Get-AuthenticodeSignature -LiteralPath $engine
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.GetNameInfo('SimpleName',$false) -ne 'Anthropic, PBC') {
+            throw 'Unexpected publisher or signature'
+          }
+          Write-Output 'PASS official Claude Code hash and Authenticode publisher'
+      - name: Test the packaged executable with the actual Windows plugin engine
+        run: |
+          $zip = Get-Item dist\*Windows-x64-TEST.zip
+          $dest = Join-Path $env:RUNNER_TEMP 'SafeCode package 中文'
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath $dest
+          $tool = Get-Item (Join-Path $dest '*\SafeCode-Progress.exe')
+          & $tool.FullName self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated install, update or uninstall failed' }
+          $env:CLAUDE_CONFIG_DIR = Join-Path $env:RUNNER_TEMP 'test-profile'
+          $env:ANTHROPIC_BASE_URL = 'http://127.0.0.1:1'
+          $env:ANTHROPIC_API_KEY = 'offline-test'
+          $engine = Join-Path $HOME '.local\bin\claude.exe'
+          & $engine plugin test (Join-Path $tool.DirectoryName 'marketplace\plugins\safecode-progress')
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop surface tests failed' }
+          Get-FileHash $zip.FullName | Format-List
+      - name: Retain exactly the tested Windows package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-test-build
+          path: |
+            dist/*-Windows-x64-TEST.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5

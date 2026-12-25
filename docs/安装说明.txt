@@ -1,0 +1,49 @@
+SafeCode Progress 0.2.0
+适用于 Claude Desktop 本地 Code 会话
+
+使用前请确认会话允许用户插件运行。启用 allowManagedHooksOnly 时，个人安装的组件可能已添加却无法运行。请保留安全策略并请管理员核对。安装工具不会修改管理策略。
+
+第一次使用
+
+1. 先在 Claude Desktop 里打开过一次本地 Code 会话，让客户端准备好引擎。
+2. 完整解压。Mac 双击「安装与管理.command」。Windows 仅有测试版，请先看「Windows测试版-先读我.txt」，再双击 SafeCode-Progress.exe。
+3. 先选择 7，看到「全部隔离测试通过」再选择 1，核对确认内容后输入 Y。选择 8 可再次检查。安装只需一次。
+4. 新开本地 Code 会话，或在已有会话输入 /reload-plugins，再检查是否显示。无需重启电脑。
+5. 从 SafeCode 正常发起任务。进度在输入框上方，点击「详情」查看动态。没有新通知时会显示等待时间。
+
+安装包为独立开发版。Mac 仅做本地签名，Windows 没有商业签名。请核对下载来源与 SHA256SUMS。若系统策略阻止运行，请停止，不要降低系统防护。
+
+如果看不到进度
+
+先核对是否在本地 Code 标签页。Chat、Cowork、WSL 和远程 SSH 会话不在支持范围。
+管理工具选择 7 进行隔离测试，选择 8 检查本地安装。Claude 里可用 /status 查看当前引擎版本。
+这两项检查无法确认当前会话加载了插件。若只有灰色 SafeCode 提示，请核对会话策略。策略限制无法靠重装解决。
+选择 1 可重新安装或更新本工具管理的版本。若通过 GitHub 安装，请在原市场更新，避免同名来源冲突。
+未收到可识别的进度通知时，插件无法知道网关在做什么。等待时长不代表进程卡死。
+
+离线目录安装
+
+个人安装需要会话允许用户插件运行。若启用 allowManagedHooksOnly，请保留安全策略并联系管理员核对。在输入框上方看到「任务进度」或「本轮已结束」才能确认界面生效。
+把 marketplace 文件夹保存到固定位置。在 Claude Code 内打开插件管理并添加本地市场，选择该文件夹。
+也可使用 /plugin marketplace add 后接这个文件夹的绝对路径。
+再执行 /plugin install safecode-progress@safecode-extensions 和 /reload-plugins。
+手动安装与管理工具安装只选一种，不要移动已登记的目录。手动安装请通过 Claude 插件管理更新和卸载。
+
+回退
+
+由管理工具安装时，选择 2 并确认可移除插件和本地市场，下一次加载后生效。
+如需退回旧版，先在新版工具中移除插件，再用经过验证的旧包安装。请保留备份。
+仅删除下载包不会卸载插件。
+
+范围和隐私
+
+进度仅来自已经收到的 SafeCode 通知。相似动态可能合并，进度不代表全部实际工具调用。
+不展示原始推理或工具输出，不修改对话，不调用额外模型。请照常在 Claude 或 CloudCLI 处理授权请求。
+本程序不需要输入 API Key、密码或服务器地址。不要将本机的 Claude 配置、日志或凭据发给他人。
+
+开源与反馈
+
+本项目由社区独立维护，采用 MIT 许可。项目许可见 LICENSE，第三方声明见 NOTICE.txt 和 licenses 目录。
+下载与校验　https://github.com/anson111231/SafeCode-Progress/releases/latest
+公开测试反馈　https://github.com/anson111231/SafeCode-Progress/issues/new?template=test-report.yml
+公开反馈时只需说明平台、版本、操作步骤和错误码。请勿附带完整日志、配置、对话或客户资料。

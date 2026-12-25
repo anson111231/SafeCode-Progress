@@ -1,0 +1,11 @@
+SafeCode Progress
+Copyright (c) 2026 anson111231
+Released under the MIT License. See LICENSE for the terms.
+
+An independent community project. Not affiliated with Anthropic or Safe Code.
+The installer uses an existing, signed Claude Code engine on the user's machine.
+Claude Desktop, Claude Code, Safe Code and a gateway are not bundled.
+
+The platform manager archives contain Microsoft .NET runtime components.
+See licenses/dotnet-LICENSE.TXT and licenses/dotnet-THIRD-PARTY-NOTICES.TXT
+in those archives. Third-party licenses apply to their respective components.
